@@ -1,0 +1,128 @@
+{
+    "excel": {
+        "required_sheet_name": "",
+        "reader_mode": "synop_hourly_blocks",
+        "station": "WITN",
+        "synop_hourly_blocks": {
+            "utc_start_hour": 0,
+            "first_data_row": 10,
+            "rows_per_hour": 5,
+            "visibility_km_col": "D",
+            "temp_col": "M",
+            "dew_col": "N",
+            "qnh_col": "K",
+            "wind_dir_row_offset": 2,
+            "wind_dir_col": "B",
+            "wind_speed_row_offset": 3,
+            "wind_speed_col": "B",
+            "cloud_amount_row_offset": 2,
+            "cloud_amount_col": "W",
+            "cloud_height_row_offset": 2,
+            "cloud_height_col": "T"
+        },
+        "cell_mapping": {
+            "station": "B2",
+            "wind": "C2",
+            "visibility": "D2",
+            "cloud": "E2",
+            "temp_dew": "F2",
+            "qnh": "G2",
+            "trend": "H2"
+        },
+        "sheet_blocks": [
+            {
+                "name": "jam 00 - 05 utc",
+                "start_hour": 0
+            },
+            {
+                "name": "jam 06 - 11 utc",
+                "start_hour": 6
+            },
+            {
+                "name": "jam 12 - 17 utc",
+                "start_hour": 12
+            },
+            {
+                "name": "jam 18 - 23 utc",
+                "start_hour": 18
+            }
+        ],
+        "check_interval_minutes": 1,
+        "required_workbook_contains": ""
+    },
+    "metar": {
+        "header_prefix": "SAID35",
+        "default_trend": "NOSIG",
+        "append_equals": true
+    },
+    "schedule": {
+        "mode": "hourly_minutes",
+        "minutes": [
+            0
+        ],
+        "run_on_start": false,
+        "poll_seconds": 1
+    },
+    "upload": {
+        "method": "selenium",
+        "api": {
+            "url": "https://example.com/api/metar",
+            "timeout_seconds": 30,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "auth": {
+                "type": "none",
+                "username": "",
+                "password": "",
+                "token": ""
+            },
+            "payload_template": {
+                "station": "{station}",
+                "metar": "{metar}",
+                "sent_at_utc": "{sent_at_utc}"
+            }
+        },
+        "selenium": {
+            "url": "https://bmkgsatu.bmkg.go.id/login",
+            "target_url": "https://bmkgsatu.bmkg.go.id/",
+            "headless": true,
+            "timeout_seconds": 30,
+            "username": "96001",
+            "password": "opr96001",
+            "selectors": {},
+            "targets": [
+                {
+                    "active": true,
+                    "target_url": "https://bmkgsatu.bmkg.go.id/gts_messages",
+                    "form_selector": "#textarea-sandi",
+                    "submit_selector": ""
+                }
+            ]
+        }
+    },
+    "retry": {
+        "max_attempts": 3,
+        "interval_seconds": 10
+    },
+    "database": {
+        "path": "metar_history.sqlite3"
+    },
+    "logging": {
+        "level": "INFO",
+        "file": "logs/metar_automation.log"
+    },
+    "excel_path": "C:/Users/arief/Downloads/5. Mei/5. Mei/MASTER SYNOP 96001",
+    "uploader": {
+        "selenium": {
+            "url": "https://bmkgsatu.bmkg.go.id/login",
+            "target_url": "",
+            "headless": false,
+            "timeout_seconds": 30,
+            "username": "96001",
+            "password": "opr96001",
+            "selectors": {},
+            "targets": []
+        }
+    }
+}

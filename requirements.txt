@@ -1,0 +1,10 @@
+# GUI Framework
+PySide6>=6.5.0
+
+# Excel File Parsers
+openpyxl>=3.1.0
+pywin32>=306; sys_platform == 'win32'
+
+# Automation & Auto-Upload Engine
+selenium>=4.10.0
+webdriver-manager>=4.0.0
