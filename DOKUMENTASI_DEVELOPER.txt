@@ -1,0 +1,72 @@
+===================================================================
+                PANDUAN PEMELIHARAAN & BUILD KOMET APP            
+===================================================================
+
+Aplikasi ini dikembangkan untuk otomatisasi pengiriman data METAR.
+Dokumentasi ini berisi link repositori kode, perintah Git dasar, 
+serta cara membungkus ulang aplikasi menjadi file .exe.
+
+-------------------------------------------------------------------
+0. LINK REPOSITORI GIT (KODE SUMBER)
+-------------------------------------------------------------------
+Semua kode sumber, riwayat pembaruan, dan cadangan aplikasi ini 
+dapat diakses secara online melalui link berikut:
+
+👉 Link Git: https://github.com/oh-kang-woo/BMKG-App.git
+
+*Gunakan link di atas untuk melakukan clone proyek jika Anda ingin 
+memindahkan pengerjaan aplikasi ke komputer developer baru.
+
+-------------------------------------------------------------------
+1. PERINTAH GIT (MANAJEMEN KODE)
+-------------------------------------------------------------------
+Gunakan perintah ini setiap kali Anda selesai memperbarui kode program:
+
+# Cek file apa saja yang berubah
+git status
+
+# Amankan dan simpan semua perubahan ke dalam staging area
+git add .
+
+# Berikan catatan versi/perubahan (ganti teks di dalam tanda kutip)
+git commit -m "Update: Menyesuaikan format output METAR dan UI Sidebar"
+
+# Kirimkan perubahan ke repositori online (GitHub/GitLab)
+git push origin main
+
+-------------------------------------------------------------------
+2. CARA MEMBUAT ULANG FILE .EXE (RE-BUILD)
+-------------------------------------------------------------------
+Jika Anda mengubah file .py (seperti main_window.py atau metar_builder.py), 
+file .exe yang lama tidak akan berubah otomatis. Anda harus melakukan 
+build ulang menggunakan PyInstaller dengan langkah berikut:
+
+Langkah A: Pastikan PyInstaller sudah terinstal (cukup sekali saja)
+   pip install pyinstaller
+
+Langkah B: Jalankan perintah Build di Terminal / Command Prompt
+   Pastikan posisi terminal Anda berada di dalam folder utama proyek 
+   (sejajar dengan main.py), lalu ketik:
+   
+   pyinstaller --noconsole --name="KOMET" main.py
+
+Langkah C: Merapikan Hasil Build
+   1. Setelah proses selesai, folder baru bernama `dist/` akan muncul.
+   2. Buka folder `dist/KOMET/`. Di dalamnya Anda akan menemukan file `KOMET.exe`.
+   3. PENTING: Salin folder `assets` (yang berisi file logo.png) dan file `config.json` 
+      Anda, lalu PASTE ke dalam folder `dist/KOMET/` tersebut (sejajar dengan file KOMET.exe).
+   4. Aplikasi siap digunakan! Anda bisa membuat shortcut dari `KOMET.exe` ke Desktop 
+      komputer operasional.
+
+-------------------------------------------------------------------
+3. STRUKTUR FOLDER OPERASIONAL YANG BENAR AFTER BUILD:
+-------------------------------------------------------------------
+[Folder] dist/KOMET/
+│
+├── 🚀 KOMET.exe            <-- Aplikasi Utama (Tinggal klik)
+├── ⚙️ config.json           <-- WAJIB DISALIN KE SINI (Pengaturan aplikasi)
+├── 🗃️ metar_history.sqlite3    <-- (Otomatis muncul saat aplikasi berjalan)
+├── 📁 assets/              <-- WAJIB DISALIN KE SINI
+│   └── 🖼️ logo.png         <-- Logo instansi/aplikasi
+└──  ... (banyak file internal pendukung dari PyInstaller)
+===================================================================
